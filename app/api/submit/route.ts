@@ -62,7 +62,7 @@ export async function POST(request: NextRequest) {
         },
         body: JSON.stringify(webhookPayload),
       }),
-      new Promise((_, reject) =>
+      new Promise<never>((_, reject) =>
         setTimeout(() => reject(new Error('n8n webhook timeout after 15 seconds')), 15000)
       ),
     ]);
