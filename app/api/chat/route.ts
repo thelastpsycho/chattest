@@ -55,7 +55,6 @@ export async function POST(request: NextRequest) {
       },
     ];
 
-    // Include recent transcript for context (last 10 messages)
     const recentTranscript = state.transcript.slice(-10);
     for (const msg of recentTranscript) {
       messages.push({

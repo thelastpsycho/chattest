@@ -66,63 +66,103 @@ export function buildLeadEmail(lead: LeadEmail): string {
 <head>
   <meta charset="utf-8">
   <style>
-    body { font-family: Georgia, serif; max-width: 600px; margin: 0 auto; padding: 20px; }
-    h1 { color: #0F5C5B; }
-    h2 { color: #C2954E; font-size: 1.2em; margin-top: 24px; border-bottom: 2px solid #E6DCCB; padding-bottom: 8px; }
+    body {
+      font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #F5F1E8;
+      color: #2C3E50;
+      line-height: 1.6;
+    }
+    h1 {
+      color: #506b7b;
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    h2 {
+      color: #506b7b;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 24px;
+      border-bottom: 2px solid #506b7b;
+      padding-bottom: 8px;
+    }
     table { width: 100%; border-collapse: collapse; }
-    th { text-align: left; padding: 8px; background: #FBF7F0; border-bottom: 2px solid #0F5C5B; }
-    .subtotal { font-size: 1.1em; font-weight: bold; text-align: right; padding: 16px; background: #FBF7F0; }
-    .label { font-weight: bold; color: #2A2622; }
-    .value { margin-left: 8px; }
+    th {
+      text-align: left;
+      padding: 12px 8px;
+      background: #FFFFFF;
+      border-bottom: 2px solid #506b7b;
+      font-weight: 700;
+      color: #506b7b;
+    }
+    td {
+      padding: 12px 8px;
+      border-bottom: 1px solid #E8E4DD;
+    }
+    .subtotal {
+      font-size: 1.1em;
+      font-weight: bold;
+      text-align: right;
+      padding: 16px;
+      background: #FFFFFF;
+      color: #506b7b;
+    }
+    .label { font-weight: bold; color: #506b7b; }
+    .value { margin-left: 8px; color: #2C3E50; }
   </style>
 </head>
 <body>
-  <h1>New Pre-Arrival Request</h1>
+  <div style="background: #FFFFFF; padding: 24px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <h1>New Pre-Arrival Request</h1>
 
-  <h2>Guest Information</h2>
-  <div><span class="label">Name:</span><span class="value">${guest.name}</span></div>
-  <div><span class="label">Email:</span><span class="value">${guest.email}</span></div>
-  <div><span class="label">Submitted:</span><span class="value">${timestamp}</span></div>
+    <h2>Guest Information</h2>
+    <div><span class="label">Name:</span><span class="value">${guest.name}</span></div>
+    <div><span class="label">Email:</span><span class="value">${guest.email}</span></div>
+    <div><span class="label">Submitted:</span><span class="value">${timestamp}</span></div>
 
-  <h2>Stay Preferences</h2>
-  <div><span class="label">Bedding:</span><span class="value">${preferences.bedding}</span></div>
-  <div><span class="label">Dietary/Allergies:</span><span class="value">${preferences.dietary || 'None'}</span></div>
-  <div><span class="label">Occasion:</span><span class="value">${preferences.occasion}${preferences.occasionOther ? ` (${preferences.occasionOther})` : ''}</span></div>
+    <h2>Stay Preferences</h2>
+    <div><span class="label">Bedding:</span><span class="value">${preferences.bedding}</span></div>
+    <div><span class="label">Dietary/Allergies:</span><span class="value">${preferences.dietary || 'None'}</span></div>
+    <div><span class="label">Occasion:</span><span class="value">${preferences.occasion}${preferences.occasionOther ? ` (${preferences.occasionOther})` : ''}</span></div>
 
-  <h2>Requested Services</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>Service</th>
-        <th>Total</th>
-      </tr>
-    </thead>
-    <tbody>
-      ${servicesRows || '<tr><td colspan="2" style="padding: 12px; text-align: center; color: #888;">No services selected</td></tr>'}
-    </tbody>
-  </table>
-  <div class="subtotal">
-    Subtotal: ${formatIDR(subtotal)}
+    <h2>Requested Services</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${servicesRows || '<tr><td colspan="2" style="padding: 12px; text-align: center; color: #888;">No services selected</td></tr>'}
+      </tbody>
+    </table>
+    <div class="subtotal">
+      Subtotal: ${formatIDR(subtotal)}
+    </div>
+
+    <h2>Room Upgrade</h2>
+    ${upgrade.interested
+      ? `<div><span class="label">Interested:</span><span class="value">Yes</span></div>
+         <div><span class="label">Target category:</span><span class="value">${upgrade.targetCategory || 'Not specified'}</span> (Concierge to confirm availability and rate)</div>`
+      : '<div><span class="value">Not requested</span></div>'
+    }
+
+    <h2>Full Transcript</h2>
+    <div style="background: #F5F1E8; padding: 12px; border-radius: 8px; border: 1px solid #E8E4DD;">
+      ${transcriptHtml}
+    </div>
+
+    <hr style="margin: 32px 0; border: none; border-top: 1px solid #E8E4DD;">
+
+    <p style="font-size: 0.9em; color: #506b7b;">
+      This request was submitted via The Anvaya Pre-Arrival Concierge Chat.
+      A human concierge should follow up to confirm availability and finalize payment.
+    </p>
   </div>
-
-  <h2>Room Upgrade</h2>
-  ${upgrade.interested
-    ? `<div><span class="label">Interested:</span><span class="value">Yes</span></div>
-       <div><span class="label">Target category:</span><span class="value">${upgrade.targetCategory || 'Not specified'}</span> (Concierge to confirm availability and rate)</div>`
-    : '<div><span class="value">Not requested</span></div>'
-  }
-
-  <h2>Full Transcript</h2>
-  <div style="background: #f9f9f9; padding: 12px; border-radius: 8px;">
-    ${transcriptHtml}
-  </div>
-
-  <hr style="margin: 32px 0; border: none; border-top: 1px solid #E6DCCB;">
-
-  <p style="font-size: 0.9em; color: #888;">
-    This request was submitted via The Anvaya Pre-Arrival Concierge Chat.
-    A human concierge should follow up to confirm availability and finalize payment.
-  </p>
 </body>
 </html>
   `.trim();
