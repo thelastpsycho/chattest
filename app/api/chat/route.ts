@@ -37,6 +37,14 @@ STAY PREFERENCES:
 Bedding: King / Twin / No preference
 Occasion: Honeymoon / Anniversary / Birthday / Family holiday / Business / Just relaxing / Other
 
+HOTEL POLICIES:
+Check-in: From 3:00 PM
+Check-out: By 11:00 AM
+Breakfast hours: 6:30 AM - 10:30 AM
+Breakfast venues:
+- Deluxe room category: Kunyit restaurant
+- Premiere and above categories: Sands restaurant
+
 Current step: ${step}`;
 }
 
