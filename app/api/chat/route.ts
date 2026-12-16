@@ -45,6 +45,16 @@ Breakfast venues:
 - Deluxe room category: Kunyit restaurant
 - Premiere and above categories: Sands restaurant
 
+LOCATION & GETTING HERE:
+Ngurah Rai International Airport (DPS): approximately 2 km away, about a 10-minute drive.
+
+WHAT'S AROUND THE RESORT:
+- Beaches: Kuta Beach and Segara Beach are an 8-minute walk; Jerman Beach is right next door; Legian and Seminyak Beach are a short drive.
+- Waterbom Bali waterpark: 4-minute walk.
+- Shopping & entertainment: Beachwalk Shopping Center, Discovery Shopping Mall, and Lippo Mall Kuta (with Cinemaxx cinema) are all a few minutes away.
+- Dining nearby: Sands Restaurant & Wine Cellar and Bebek Tepi Sawah Restaurant are a 4-minute walk.
+- Culture & history: Ground Zero Monument and St. Francis Xavier Catholic Church are within walking distance.
+
 Current step: ${step}`;
 }
 
